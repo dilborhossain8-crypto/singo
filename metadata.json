@@ -1,0 +1,6 @@
+{
+  "name": "Singo Group",
+  "description": "Singo Group — Diversified enterprise headquartered in Assam, India spanning civil engineering, dairy & food processing, poultry agribusiness, renewable CBG energy, and healthcare.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
