@@ -436,7 +436,7 @@ export const DIRECTORS: Director[] = [
       'Civil Engineering & EPC Execution Oversight',
       'Multi-Entity Operational Integration',
     ],
-    portrait: '/src/assets/images/director_dilbor_portrait_1797582243420.jpg',
+    portrait: '/src/assets/images/regenerated_image_1797601435533.png',
     portraitAlt: 'Studio portrait of Dilbor Hossain, Director at Singo Group',
   },
   {
@@ -450,7 +450,7 @@ export const DIRECTORS: Director[] = [
       'GOBARdhan & Assam CBG Policy Institutional Coordination',
       'Clean Energy & Social Infrastructure Strategy',
     ],
-    portrait: '/src/assets/images/director_foyzal_portrait_1797582244412.jpg',
+    portrait: '/src/assets/images/regenerated_image_1797601437124.png',
     portraitAlt: 'Studio portrait of Md Foyzal Hoque, Director at Singo Group',
   },
 ];
