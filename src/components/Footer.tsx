@@ -31,13 +31,14 @@ export function Footer({ onNavigate }: FooterProps) {
               </p>
               <p>
                 Webmail:{' '}
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'webmail' })}
-                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2 cursor-pointer"
+                <a
+                  href={CORPORATE_INFO.digital.webmailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-400 hover:text-emerald-300 underline underline-offset-2"
                 >
                   {CORPORATE_INFO.digital.webmail}
-                </button>
+                </a>
               </p>
             </div>
           </div>
@@ -108,19 +109,34 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               </p>
               <div className="pt-2 flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'webmail' })}
-                  className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-900 hover:border-slate-600 transition-colors cursor-pointer whitespace-nowrap"
+                <a
+                  href={CORPORATE_INFO.digital.webmailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-900 hover:border-slate-600 transition-colors whitespace-nowrap"
                 >
                   Webmail Login
-                </button>
+                </a>
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'food-erp' })}
                   className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-emerald-800 text-emerald-300 hover:bg-emerald-950 hover:border-emerald-700 transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Singo Food ERP
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'investors' })}
+                  className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-900 hover:border-slate-600 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Investor &amp; ESG
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'admin' })}
+                  className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-900 hover:border-slate-600 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  Admin Inbox
                 </button>
               </div>
             </div>

@@ -39,6 +39,38 @@ export interface Director {
   activeSince: string;
   bio: string;
   focusAreas: string[];
+  portrait: string;
+  portraitAlt: string;
+}
+
+export interface CatalogProduct {
+  id: string;
+  subsidiarySlug: 'singo-food' | 'singo-agro';
+  entityName: string;
+  name: string;
+  category: string;
+  packFormat: string;
+  moq: string;
+  supplyFrequency: string;
+  description: string;
+}
+
+export interface HealthcareServiceItem {
+  id: string;
+  department: string;
+  title: string;
+  turnaround: string;
+  description: string;
+}
+
+export interface EpcGalleryProject {
+  id: string;
+  title: string;
+  category: string;
+  location: string;
+  scope: string;
+  image: string;
+  imageAlt: string;
 }
 
 export interface Milestone {
@@ -70,7 +102,9 @@ export const CORPORATE_INFO = {
   },
   digital: {
     website: 'www.singo.co.in',
-    webmail: 'mail.singo.co.in',
+    webmail: 'Zoho Mail (singo.co.in)',
+    webmailUrl:
+      'https://accounts.zoho.in/signin?servicename=VirtualOffice&portal_id=60021546723&hide_signup=true&hide_title=true&serviceurl=https%3A%2F%2Fmail.zoho.in%2F%3Flogin%3Dtrue%26Requested_Domain%3Dsingo.co.in',
     email: 'info@singo.co.in',
     phone: '+91 8638279804',
   },
@@ -402,6 +436,8 @@ export const DIRECTORS: Director[] = [
       'Civil Engineering & EPC Execution Oversight',
       'Multi-Entity Operational Integration',
     ],
+    portrait: '/src/assets/images/director_dilbor_portrait_1797582243420.jpg',
+    portraitAlt: 'Studio portrait of Dilbor Hossain, Director at Singo Group',
   },
   {
     name: 'Md Foyzal Hoque',
@@ -414,6 +450,136 @@ export const DIRECTORS: Director[] = [
       'GOBARdhan & Assam CBG Policy Institutional Coordination',
       'Clean Energy & Social Infrastructure Strategy',
     ],
+    portrait: '/src/assets/images/director_foyzal_portrait_1797582244412.jpg',
+    portraitAlt: 'Studio portrait of Md Foyzal Hoque, Director at Singo Group',
+  },
+];
+
+export const DAIRY_POULTRY_CATALOG: CatalogProduct[] = [
+  {
+    id: 'sf-milk-bulk',
+    subsidiarySlug: 'singo-food',
+    entityName: 'Singo Food Industries Pvt. Ltd.',
+    name: 'Chilled Raw & Pasteurized HF Whole Milk',
+    category: 'Dairy Supply',
+    packFormat: '20L / 40L Stainless Cans & 500ml Pouches',
+    moq: '50 Litres / Day',
+    supplyFrequency: 'Daily Cold-Chain Dispatch',
+    description:
+      'Farm-fresh Holstein Friesian milk chilled immediately after milking under MSME ZED-Pledge hygiene controls for regional retailers, sweet makers, and institutional kitchens.',
+  },
+  {
+    id: 'sf-paneer-block',
+    subsidiarySlug: 'singo-food',
+    entityName: 'Singo Food Industries Pvt. Ltd.',
+    name: 'Fresh Hygienic Dairy Paneer',
+    category: 'Value-Added Dairy',
+    packFormat: '1kg & 5kg Vacuum Food-Grade Blocks',
+    moq: '20 kg / Order',
+    supplyFrequency: 'Daily / Alternate Day',
+    description:
+      'Soft, high-protein paneer processed in stainless steel vats from single-source Singo herd milk for hotels, catering contractors, and grocery chains.',
+  },
+  {
+    id: 'sf-curd-dahi',
+    subsidiarySlug: 'singo-food',
+    entityName: 'Singo Food Industries Pvt. Ltd.',
+    name: 'Cultured Set Curd (Dahi) & Ghee',
+    category: 'Value-Added Dairy',
+    packFormat: '5kg Bulk Buckets & Retail Tubs',
+    moq: '25 kg / Order',
+    supplyFrequency: 'Scheduled Wholesale',
+    description:
+      'Consistent cultured curd and clarified butterfat produced with standardized pasteurization and cold storage across Assam.',
+  },
+  {
+    id: 'sa-table-eggs',
+    subsidiarySlug: 'singo-agro',
+    entityName: 'Singo Agro Industries Pvt. Ltd.',
+    name: 'Commercial Layer Table Eggs',
+    category: 'Poultry Layer Supply',
+    packFormat: '30-Egg Pulp Trays · 210-Egg Master Cartons',
+    moq: '10 Cartons (2,100 Eggs)',
+    supplyFrequency: 'Daily / Weekly Wholesale',
+    description:
+      'Fresh graded commercial layer eggs from biosecure, automated poultry housing with consistent shell strength and regional wholesale delivery.',
+  },
+  {
+    id: 'sa-agro-feedstock',
+    subsidiarySlug: 'singo-agro',
+    entityName: 'Singo Agro Industries Pvt. Ltd.',
+    name: 'Institutional Hotel & Distributor Supply Contract',
+    category: 'Poultry & Dairy Combo',
+    packFormat: 'Custom Scheduled Assortment',
+    moq: 'Monthly Supply Agreement',
+    supplyFrequency: 'Recurring Route Delivery',
+    description:
+      'Combined recurring supply of fresh milk, paneer, curd, and graded layer eggs tailored for hospitals, hostels, and regional retail distributors.',
+  },
+];
+
+export const HEALTHCARE_SERVICES: HealthcareServiceItem[] = [
+  {
+    id: 'hc-pathology',
+    department: 'Clinical Pathology',
+    title: 'Blood Chemistry, CBC, Lipid & Diabetes Screening',
+    turnaround: 'Same-Day Reporting',
+    description:
+      'Calibrated laboratory testing for routine blood panels, HbA1c, liver/kidney profiles, and thyroid screening accessible close to home.',
+  },
+  {
+    id: 'hc-maternal',
+    department: 'Preventive & Family Care',
+    title: 'Antenatal, Maternal & Pediatric Wellness Panels',
+    turnaround: 'Priority Same-Day',
+    description:
+      'Dedicated maternal hemoglobin, nutritional screening, and pediatric preventive diagnostics designed for semi-urban and rural Assam families.',
+  },
+  {
+    id: 'hc-outpatient',
+    department: 'Outpatient Consultation',
+    title: 'General Medicine & Chronic Care Consultations',
+    turnaround: 'Scheduled Daily Slots',
+    description:
+      'Outpatient physician appointments, hypertension and diabetes follow-up care, and structured clinical referrals.',
+  },
+  {
+    id: 'hc-cardiac',
+    department: 'Diagnostic Screening',
+    title: 'ECG, Vital Monitoring & Pre-Employment Checkups',
+    turnaround: 'Within 2 Hours',
+    description:
+      'Quick cardiac baseline ECG, blood pressure screening, and comprehensive health fitness packages for individuals and local institutions.',
+  },
+];
+
+export const EPC_GALLERY: EpcGalleryProject[] = [
+  {
+    id: 'epc-1',
+    title: 'Multi-Span River Bridge & Highway Approach Works',
+    category: 'Public Civil Infrastructure',
+    location: 'Assam Corridor',
+    scope: 'Reinforced concrete piers, deck slab casting, guardrails, and monsoon-resilient embankments.',
+    image: '/src/assets/images/epc_bridge_gallery_1797582246282.jpg',
+    imageAlt: 'Completed multi-span concrete highway bridge crossing a river valley in Assam',
+  },
+  {
+    id: 'epc-2',
+    title: 'Turnkey Institutional Campus & Stormwater Drainage',
+    category: 'Structural & Institutional Buildings',
+    location: 'Guwahati & Regional Districts',
+    scope: 'Seismic-compliant RCC frame structures, masonry, internal utility networks, and site drainage.',
+    image: '/src/assets/images/epc_campus_gallery_1797582244230.jpg',
+    imageAlt: 'Completed concrete and brick institutional campus building with landscaped courtyard in Northeast India',
+  },
+  {
+    id: 'epc-3',
+    title: 'Industrial & Greenfield CBG Civil Foundations',
+    category: 'Industrial EPC & Site Supervision',
+    location: 'Kokrajhar & Lower Assam',
+    scope: 'Heavy anaerobic digester foundations, steel-concrete utility pads, and QA/QC engineering supervision.',
+    image: '/src/assets/images/singo_engineering_epc_1797522973801.jpg',
+    imageAlt: 'Civil engineers reviewing structural drawings on an active reinforced concrete site',
   },
 ];
 

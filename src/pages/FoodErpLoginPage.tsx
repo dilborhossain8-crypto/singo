@@ -252,6 +252,13 @@ export function FoodErpLoginPage({ onNavigate }: FoodErpLoginPageProps) {
               </p>
             </div>
 
+            <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+              <span className="font-semibold text-slate-800">Portal Status:</span> Live herd,
+              cold-chain, and plant ERP authentication runs on{' '}
+              <span className="font-mono text-slate-800">singo-dairy-erp.ai.studio</span>. Launch
+              the hosted ERP link below for live operations, or preview module access here.
+            </div>
+
             {errorMsg && (
               <div
                 role="alert"

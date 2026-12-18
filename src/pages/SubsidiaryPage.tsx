@@ -1,6 +1,11 @@
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { ResilientImage } from '../components/ResilientImage';
 import { RouteState } from '../components/Navbar';
+import {
+  DairyPoultryCatalogAndOrder,
+  EngineeringGalleryAndBrief,
+  HealthcarePatientPortal,
+} from '../components/SubsidiaryModules';
 import { CORPORATE_INFO, SUBSIDIARIES, Subsidiary } from '../data/singoData';
 
 interface SubsidiaryPageProps {
@@ -241,6 +246,12 @@ export function SubsidiaryPage({ slug, onNavigate }: SubsidiaryPageProps) {
           </div>
         </div>
       </section>
+
+      {subsidiary.slug === 'singo-engineering' && <EngineeringGalleryAndBrief />}
+      {(subsidiary.slug === 'singo-food' || subsidiary.slug === 'singo-agro') && (
+        <DairyPoultryCatalogAndOrder activeSlug={subsidiary.slug} />
+      )}
+      {subsidiary.slug === 'singo-healthcare' && <HealthcarePatientPortal />}
 
       {/* Explore Other Singo Group Companies */}
       <section className="py-14 sm:py-16 bg-white">

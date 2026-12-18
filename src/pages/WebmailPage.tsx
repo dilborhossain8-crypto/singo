@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import {
   ArrowLeft,
+  ExternalLink,
   Eye,
   EyeOff,
   Inbox,
@@ -169,11 +170,20 @@ export function WebmailPage({ onNavigate }: WebmailPageProps) {
                 <span className="font-mono text-xs tabular-nums">0</span>
               </button>
 
-              <div className="pt-6 mt-6 border-t border-slate-200 text-xs text-slate-500 space-y-1.5 px-2">
-                <p className="font-medium text-slate-700">Mail Server Notice</p>
+              <div className="pt-6 mt-6 border-t border-slate-200 text-xs text-slate-500 space-y-2 px-2">
+                <p className="font-medium text-slate-700">Live Zoho Mail Portal</p>
                 <p className="leading-relaxed">
-                  Workstation preview session active for {signedInUser}. Configure IMAP/SMTP via mail.singo.co.in for live mail relay.
+                  Workstation preview active for {signedInUser}. Open Zoho VirtualOffice for live email access.
                 </p>
+                <a
+                  href={CORPORATE_INFO.digital.webmailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-emerald-800 font-semibold hover:underline"
+                >
+                  <span>Open Zoho Mail</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
               </div>
             </aside>
 
@@ -302,11 +312,19 @@ export function WebmailPage({ onNavigate }: WebmailPageProps) {
                 Workstation Sign-In
               </p>
               <h2 className="font-display text-2xl font-bold text-slate-900 tracking-tight">
-                Sign in to mail.singo.co.in
+                Sign in to Singo Webmail
               </h2>
               <p className="text-sm text-slate-500">
-                Use your Singo Group corporate email credentials to access your mailbox.
+                Use your Singo Group corporate email credentials or launch Zoho Mail directly.
               </p>
+            </div>
+
+            <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+              <span className="font-semibold text-slate-800">Portal Status:</span> Live{' '}
+              <span className="font-mono text-slate-800">@singo.co.in</span> mailbox authentication
+              runs externally on Zoho VirtualOffice (<span className="font-mono">accounts.zoho.in</span>).
+              Use <span className="font-medium text-slate-800">Open Zoho Mail Sign-In</span> below
+              for live email, or preview the local workstation view here.
             </div>
 
             {errorMsg && (
@@ -433,12 +451,24 @@ export function WebmailPage({ onNavigate }: WebmailPageProps) {
                 </label>
               </div>
 
-              <button
-                type="submit"
-                className="w-full py-2.5 px-4 text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors duration-150 cursor-pointer"
-              >
-                Sign In to Webmail
-              </button>
+              <div className="space-y-2.5">
+                <button
+                  type="submit"
+                  className="w-full py-2.5 px-4 text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors duration-150 cursor-pointer"
+                >
+                  Sign In to Webmail
+                </button>
+
+                <a
+                  href={CORPORATE_INFO.digital.webmailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
+                >
+                  <span>Open Zoho Mail Sign-In</span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
             </form>
           </div>
         </div>

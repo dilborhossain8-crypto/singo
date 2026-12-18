@@ -1,0 +1,134 @@
+{
+  "entities": {
+    "Submission": {
+      "title": "Submission",
+      "description": "Public corporate inquiry, investor disclosure request, dairy/poultry B2B bulk order, or healthcare diagnostic booking stored for Singo Group Admin Inbox review.",
+      "type": "object",
+      "properties": {
+        "submissionType": {
+          "type": "string",
+          "enum": [
+            "corporate_inquiry",
+            "investor_request",
+            "dairy_poultry_order",
+            "healthcare_appointment"
+          ],
+          "description": "Category of the submitted inquiry or booking."
+        },
+        "subsidiary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Target Singo Group entity or department."
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of the submitting visitor or buyer."
+        },
+        "contactEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          "description": "Contact email address."
+        },
+        "contactPhone": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Optional or required telephone number."
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Company, institution, or clinic reference."
+        },
+        "subjectOrItem": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200,
+          "description": "Inquiry topic, B2B SKU, or diagnostic service."
+        },
+        "quantityOrDate": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Order volume or preferred appointment date."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Detailed inquiry notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in_review", "resolved"],
+          "description": "Workflow triage status."
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Internal response notes entered by an authorized administrator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when submission was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest status update."
+        }
+      },
+      "required": [
+        "submissionType",
+        "subsidiary",
+        "contactName",
+        "contactEmail",
+        "contactPhone",
+        "organization",
+        "subjectOrItem",
+        "quantityOrDate",
+        "message",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Singo Group administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/Submission" },
+      "description": "Customer, patient, B2B buyer, and stakeholder submissions triaged by Singo Group admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin UIDs for Singo Group Admin Inbox access."
+    }
+  }
+}

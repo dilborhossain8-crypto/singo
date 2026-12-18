@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Navbar, RouteState } from './components/Navbar';
 import { SUBSIDIARIES } from './data/singoData';
+import { AdminInboxPage } from './pages/AdminInboxPage';
 import { FoodErpLoginPage } from './pages/FoodErpLoginPage';
 import { HomePage } from './pages/HomePage';
+import { InvestorRelationsPage } from './pages/InvestorRelationsPage';
 import { SubsidiaryPage } from './pages/SubsidiaryPage';
 import { WebmailPage } from './pages/WebmailPage';
 
@@ -14,6 +17,12 @@ function parseHashRoute(): RouteState {
   }
   if (hash.startsWith('#/singo-food-erp')) {
     return { page: 'food-erp' };
+  }
+  if (hash.startsWith('#/investors')) {
+    return { page: 'investors' };
+  }
+  if (hash.startsWith('#/admin')) {
+    return { page: 'admin' };
   }
   if (hash.startsWith('#/companies/')) {
     const slug = hash.replace('#/companies/', '').split('/')[0];
@@ -49,6 +58,18 @@ export default function App() {
       return;
     }
 
+    if (next.page === 'investors') {
+      window.location.hash = '#/investors';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (next.page === 'admin') {
+      window.location.hash = '#/admin';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     if (next.page === 'subsidiary') {
       window.location.hash = `#/companies/${next.slug}`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -70,19 +91,25 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-      <Navbar route={route} onNavigate={handleNavigate} />
+    <ErrorBoundary>
+      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+        <Navbar route={route} onNavigate={handleNavigate} />
 
-      <main className="flex-1">
-        {route.page === 'home' && <HomePage onNavigate={handleNavigate} />}
-        {route.page === 'subsidiary' && (
-          <SubsidiaryPage slug={route.slug} onNavigate={handleNavigate} />
-        )}
-        {route.page === 'webmail' && <WebmailPage onNavigate={handleNavigate} />}
-        {route.page === 'food-erp' && <FoodErpLoginPage onNavigate={handleNavigate} />}
-      </main>
+        <main className="flex-1">
+          {route.page === 'home' && <HomePage onNavigate={handleNavigate} />}
+          {route.page === 'subsidiary' && (
+            <SubsidiaryPage slug={route.slug} onNavigate={handleNavigate} />
+          )}
+          {route.page === 'investors' && (
+            <InvestorRelationsPage onNavigate={handleNavigate} />
+          )}
+          {route.page === 'webmail' && <WebmailPage onNavigate={handleNavigate} />}
+          {route.page === 'food-erp' && <FoodErpLoginPage onNavigate={handleNavigate} />}
+          {route.page === 'admin' && <AdminInboxPage onNavigate={handleNavigate} />}
+        </main>
 
-      <Footer onNavigate={handleNavigate} />
-    </div>
+        <Footer onNavigate={handleNavigate} />
+      </div>
+    </ErrorBoundary>
   );
 }

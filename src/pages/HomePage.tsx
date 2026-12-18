@@ -8,6 +8,7 @@ import {
   MILESTONES,
   SUBSIDIARIES,
 } from '../data/singoData';
+import { createSubmission } from '../lib/submissionsService';
 
 interface HomePageProps {
   onNavigate: (next: RouteState) => void;
@@ -24,32 +25,40 @@ export function HomePage({ onNavigate }: HomePageProps) {
   const [formState, setFormState] = useState({
     name: '',
     email: '',
+    phone: '',
     organization: '',
     subsidiary: 'General Group Inquiry',
     message: '',
   });
   const [formError, setFormError] = useState('');
-  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formSubmitting, setFormSubmitting] = useState(false);
+  const [submittedRefId, setSubmittedRefId] = useState<string | null>(null);
 
-  const handleInquirySubmit = (e: FormEvent) => {
+  const handleInquirySubmit = async (e: FormEvent) => {
     e.preventDefault();
     setFormError('');
+    setFormSubmitting(true);
 
-    if (!formState.name.trim()) {
-      setFormError('Please enter your full name.');
-      return;
+    try {
+      const refId = await createSubmission({
+        submissionType: 'corporate_inquiry',
+        subsidiary: formState.subsidiary,
+        contactName: formState.name,
+        contactEmail: formState.email,
+        contactPhone: formState.phone,
+        organization: formState.organization,
+        subjectOrItem: `Corporate Inquiry · ${formState.subsidiary}`,
+        quantityOrDate: '',
+        message: formState.message,
+      });
+      setSubmittedRefId(refId);
+    } catch (err) {
+      setFormError(
+        err instanceof Error ? err.message : 'Unable to save inquiry. Please try again.'
+      );
+    } finally {
+      setFormSubmitting(false);
     }
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(formState.email.trim())) {
-      setFormError('Please provide a valid email address.');
-      return;
-    }
-    if (!formState.message.trim() || formState.message.trim().length < 10) {
-      setFormError('Please enter a brief inquiry message (at least 10 characters).');
-      return;
-    }
-
-    setFormSubmitted(true);
   };
 
   return (
@@ -75,22 +84,42 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </p>
               </div>
 
-              <div className="pt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'home', section: 'companies' })}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
-                >
-                  <span>Explore Group Companies</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'home', section: 'contact' })}
-                  className="inline-flex items-center px-5 py-3 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
-                >
-                  Contact Corporate Office
-                </button>
+              <div className="pt-8 space-y-4">
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate({ page: 'home', section: 'companies' })}
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Explore Group Companies</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate({ page: 'home', section: 'contact' })}
+                    className="inline-flex items-center px-5 py-3 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors duration-150 cursor-pointer whitespace-nowrap"
+                  >
+                    Contact Corporate Office
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-500">
+                  <button
+                    type="button"
+                    onClick={() => onNavigate({ page: 'subsidiary', slug: 'singo-food' })}
+                    className="hover:text-emerald-800 underline underline-offset-2 cursor-pointer"
+                  >
+                    Dairy &amp; Poultry Bulk Catalog
+                  </button>
+                  <span aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate({ page: 'subsidiary', slug: 'singo-healthcare' })}
+                    className="hover:text-emerald-800 underline underline-offset-2 cursor-pointer"
+                  >
+                    Patient Diagnostic Appointments
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -134,16 +163,26 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 2. Vision & Mission */}
       <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10">
-            <p className="text-xs font-medium text-emerald-800 mb-2">
-              Corporate Mandate
-            </p>
-            <h2
-              className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
-              style={{ textWrap: 'balance' }}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-emerald-800 mb-2">
+                Corporate Mandate
+              </p>
+              <h2
+                className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight"
+                style={{ textWrap: 'balance' }}
+              >
+                Vision &amp; Mission
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'investors' })}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:text-emerald-950 transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
             >
-              Vision &amp; Mission
-            </h2>
+              <span>Investor Relations &amp; ESG Disclosures</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
@@ -383,18 +422,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="bg-slate-50 rounded-xl border border-slate-200 p-8 flex flex-col justify-between space-y-6"
               >
                 <div className="space-y-4">
-                  <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
-                    <div>
-                      <h3 className="font-display text-xl font-bold text-slate-900">
-                        {director.name}
-                      </h3>
+                  <div className="flex items-center gap-4 border-b border-slate-200 pb-5">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-200 shrink-0">
+                      <ResilientImage
+                        src={director.portrait}
+                        alt={director.portraitAlt}
+                        className="w-full h-full object-cover object-top"
+                        fallbackTitle={director.name}
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="font-display text-xl font-bold text-slate-900">
+                          {director.name}
+                        </h3>
+                        <span className="text-xs font-mono text-slate-500 whitespace-nowrap shrink-0">
+                          {director.activeSince}
+                        </span>
+                      </div>
                       <p className="text-sm font-medium text-emerald-800 mt-0.5">
                         {director.role} · {director.qualification}
                       </p>
                     </div>
-                    <span className="text-xs font-mono text-slate-500 whitespace-nowrap shrink-0">
-                      {director.activeSince}
-                    </span>
                   </div>
 
                   <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -495,23 +544,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   Messages are routed directly to the relevant Singo Group subsidiary desk.
                 </p>
 
-                {formSubmitted ? (
+                {submittedRefId ? (
                   <div className="py-10 px-6 bg-emerald-50 border border-emerald-200 rounded-xl text-center space-y-3">
                     <CheckCircle2 className="w-10 h-10 text-emerald-700 mx-auto" aria-hidden="true" />
                     <h4 className="font-display text-lg font-semibold text-slate-900">
-                      Inquiry Recorded for {formState.subsidiary}
+                      Inquiry Saved for {formState.subsidiary}
                     </h4>
                     <p className="text-sm text-slate-600 max-w-md mx-auto">
-                      Thank you, {formState.name}. Your inquiry has been logged for review by our team at{' '}
-                      <span className="font-medium text-slate-800">{CORPORATE_INFO.digital.email}</span>.
+                      Thank you, {formState.name}. Your inquiry has been stored in our admin inbox (Ref:{' '}
+                      <span className="font-mono font-semibold text-slate-900">{submittedRefId}</span>).
                     </p>
                     <button
                       type="button"
                       onClick={() => {
-                        setFormSubmitted(false);
+                        setSubmittedRefId(null);
                         setFormState({
                           name: '',
                           email: '',
+                          phone: '',
                           organization: '',
                           subsidiary: 'General Group Inquiry',
                           message: '',
@@ -523,7 +573,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleInquirySubmit} noValidate className="space-y-4">
+                  <form onSubmit={(e) => void handleInquirySubmit(e)} noValidate className="space-y-4">
                     {formError && (
                       <div
                         role="alert"
@@ -565,10 +615,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      <div>
+                        <label htmlFor="inq-phone" className="block text-xs font-medium text-slate-700 mb-1.5">
+                          Phone (Optional)
+                        </label>
+                        <input
+                          id="inq-phone"
+                          type="tel"
+                          value={formState.phone}
+                          onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
+                          placeholder="+91 98XXXXXXXX"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:border-emerald-700"
+                        />
+                      </div>
+
                       <div>
                         <label htmlFor="inq-org" className="block text-xs font-medium text-slate-700 mb-1.5">
-                          Organization (Optional)
+                          Organization
                         </label>
                         <input
                           id="inq-org"
@@ -625,9 +689,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       </p>
                       <button
                         type="submit"
-                        className="px-6 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                        disabled={formSubmitting}
+                        className="px-6 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-50 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        Submit Inquiry
+                        {formSubmitting ? 'Saving Inquiry...' : 'Submit Inquiry'}
                       </button>
                     </div>
                   </form>

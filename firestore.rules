@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'dilborhossain8@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
+    function isValidSubmission(data) {
+      return data.keys().hasAll([
+          'submissionType',
+          'subsidiary',
+          'contactName',
+          'contactEmail',
+          'contactPhone',
+          'organization',
+          'subjectOrItem',
+          'quantityOrDate',
+          'message',
+          'status',
+          'adminNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'submissionType',
+          'subsidiary',
+          'contactName',
+          'contactEmail',
+          'contactPhone',
+          'organization',
+          'subjectOrItem',
+          'quantityOrDate',
+          'message',
+          'status',
+          'adminNotes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.submissionType in [
+          'corporate_inquiry',
+          'investor_request',
+          'dairy_poultry_order',
+          'healthcare_appointment'
+        ]
+        && data.subsidiary is string && data.subsidiary.size() >= 2 && data.subsidiary.size() <= 120
+        && data.contactName is string && data.contactName.size() >= 2 && data.contactName.size() <= 120
+        && data.contactEmail is string && data.contactEmail.size() >= 5 && data.contactEmail.size() <= 160
+        && data.contactEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && data.contactPhone is string && data.contactPhone.size() <= 30
+        && data.organization is string && data.organization.size() <= 160
+        && data.subjectOrItem is string && data.subjectOrItem.size() >= 2 && data.subjectOrItem.size() <= 200
+        && data.quantityOrDate is string && data.quantityOrDate.size() <= 120
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 2000
+        && data.status in ['new', 'in_review', 'resolved']
+        && data.adminNotes is string && data.adminNotes.size() <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /submissions/{submissionId} {
+      // Only verified administrators may read or list submissions (protects PII)
+      allow get: if isValidId(submissionId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Public intake create with strict schema, initial workflow status, and server timestamps
+      allow create: if isValidId(submissionId)
+        && isValidSubmission(incoming())
+        && incoming().status == 'new'
+        && incoming().adminNotes == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Only verified administrators may triage status & adminNotes, keeping original submission fields immutable
+      allow update: if isValidId(submissionId)
+        && isAdmin()
+        && isValidSubmission(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt'])
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isValidId(submissionId) && isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isSignedIn() && (request.auth.uid == adminId || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+  }
+}

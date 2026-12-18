@@ -1,32 +1,35 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { CORPORATE_INFO } from '../data/singoData';
 import { SingoLogo } from './SingoLogo';
 
 export type RouteState =
   | { page: 'home'; section?: string }
   | { page: 'subsidiary'; slug: string }
+  | { page: 'investors' }
   | { page: 'webmail' }
-  | { page: 'food-erp' };
+  | { page: 'food-erp' }
+  | { page: 'admin' };
 
 interface NavbarProps {
   route: RouteState;
   onNavigate: (next: RouteState) => void;
 }
 
-const NAV_ITEMS: { label: string; section: string }[] = [
-  { label: 'Overview', section: 'top' },
-  { label: 'Companies', section: 'companies' },
-  { label: 'Milestones', section: 'milestones' },
-  { label: 'Leadership', section: 'leadership' },
-  { label: 'Contact', section: 'contact' },
+const NAV_ITEMS: { label: string; target: RouteState }[] = [
+  { label: 'Overview', target: { page: 'home', section: 'top' } },
+  { label: 'Companies', target: { page: 'home', section: 'companies' } },
+  { label: 'Investors', target: { page: 'investors' } },
+  { label: 'Leadership', target: { page: 'home', section: 'leadership' } },
+  { label: 'Contact', target: { page: 'home', section: 'contact' } },
 ];
 
 export function Navbar({ route, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLinkClick = (section: string) => {
+  const handleNavClick = (target: RouteState) => {
     setMobileOpen(false);
-    onNavigate({ page: 'home', section });
+    onNavigate(target);
   };
 
   return (
@@ -35,7 +38,7 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
         {/* Zone 1: Single-line Brand Wordmark + Emblem */}
         <button
           type="button"
-          onClick={() => handleLinkClick('top')}
+          onClick={() => handleNavClick({ page: 'home', section: 'top' })}
           className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded-md"
         >
           <SingoLogo variant="mark" className="w-8 h-8 shrink-0" />
@@ -51,14 +54,19 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
-              (item.section === 'companies' && route.page === 'subsidiary') ||
-              (route.page === 'home' && route.section === item.section);
+              (item.target.page === 'investors' && route.page === 'investors') ||
+              (item.target.page === 'home' &&
+                item.target.section === 'companies' &&
+                route.page === 'subsidiary') ||
+              (item.target.page === 'home' &&
+                route.page === 'home' &&
+                route.section === item.target.section);
 
             return (
               <button
-                key={item.section}
+                key={item.label}
                 type="button"
-                onClick={() => handleLinkClick(item.section)}
+                onClick={() => handleNavClick(item.target)}
                 className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 ${
                   isActive
                     ? 'text-slate-900 border-emerald-700'
@@ -73,20 +81,19 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
 
         {/* Zone 3: Single Primary Action (Webmail Portal) + Mobile Menu Trigger */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              onNavigate({ page: 'webmail' });
-            }}
-            className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-700 ${
+          <a
+            href={CORPORATE_INFO.digital.webmailUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
+            className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-emerald-700 text-[#ffffff] ${
               route.page === 'webmail'
-                ? 'bg-emerald-800 text-white'
-                : 'bg-slate-900 text-white hover:bg-slate-800'
+                ? 'bg-emerald-800'
+                : 'bg-slate-900 hover:bg-slate-800'
             }`}
           >
             Webmail Portal
-          </button>
+          </a>
 
           <button
             type="button"
@@ -104,9 +111,9 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
         <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
           {NAV_ITEMS.map((item) => (
             <button
-              key={item.section}
+              key={item.label}
               type="button"
-              onClick={() => handleLinkClick(item.section)}
+              onClick={() => handleNavClick(item.target)}
               className="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
             >
               {item.label}
