@@ -96,14 +96,15 @@ export function SubsidiaryPage({ slug, onNavigate }: SubsidiaryPageProps) {
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
                 {subsidiary.slug === 'singo-food' && (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate({ page: 'food-erp' })}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer whitespace-nowrap"
+                  <a
+                    href={CORPORATE_INFO.digital.foodErpUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap"
                   >
                     <span>Singo Food ERP Login</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
+                  </a>
                 )}
                 <span className="text-xs text-slate-500">
                   Director Oversight: <strong className="text-slate-800">{subsidiary.leadDirector}</strong>

@@ -163,7 +163,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* 2. Vision & Mission */}
       <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="mb-10">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-emerald-800 mb-2">
                 Corporate Mandate
@@ -175,14 +175,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Vision &amp; Mission
               </h2>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate({ page: 'investors' })}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:text-emerald-950 transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
-            >
-              <span>Investor Relations &amp; ESG Disclosures</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
@@ -268,13 +260,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
                   <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3 border-t border-slate-200/70 mt-2">
                     {sub.slug === 'singo-food' ? (
-                      <button
-                        type="button"
-                        onClick={() => onNavigate({ page: 'food-erp' })}
-                        className="text-xs font-semibold text-slate-700 hover:text-emerald-800 underline underline-offset-2 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      <a
+                        href={CORPORATE_INFO.digital.foodErpUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-slate-700 hover:text-emerald-800 underline underline-offset-2 transition-colors whitespace-nowrap shrink-0"
                       >
-                        Dairy ERP Login
-                      </button>
+                        Singo Food ERP Login
+                      </a>
                     ) : (
                       <span className="text-xs text-slate-500 truncate max-w-[160px]">
                         {sub.location}

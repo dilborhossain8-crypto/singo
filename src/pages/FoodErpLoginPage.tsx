@@ -17,7 +17,7 @@ interface FoodErpLoginPageProps {
   onNavigate: (next: RouteState) => void;
 }
 
-const DAIRY_ERP_URL = 'https://singo-dairy-erp.ai.studio/';
+const DAIRY_ERP_URL = CORPORATE_INFO.digital.foodErpUrl;
 
 const ERP_ROLES = [
   'Plant & Dairy Operations Manager',
@@ -101,7 +101,7 @@ export function FoodErpLoginPage({ onNavigate }: FoodErpLoginPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white transition-colors whitespace-nowrap"
               >
-                <span>Open Live Dairy ERP</span>
+                <span>Singo Food ERP Login</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
               <button
@@ -128,8 +128,8 @@ export function FoodErpLoginPage({ onNavigate }: FoodErpLoginPageProps) {
                   Dairy &amp; Food Processing Operations Gateway
                 </h2>
               </div>
-              <span className="font-mono text-xs text-slate-500">
-                singo-dairy-erp.ai.studio
+              <span className="font-medium text-xs text-slate-500">
+                Singo Food ERP Login
               </span>
             </div>
 
@@ -167,7 +167,7 @@ export function FoodErpLoginPage({ onNavigate }: FoodErpLoginPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:text-emerald-950"
               >
-                <span>Launch singo-dairy-erp.ai.studio</span>
+                <span>Singo Food ERP Login</span>
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -198,8 +198,8 @@ export function FoodErpLoginPage({ onNavigate }: FoodErpLoginPageProps) {
                 <h1 className="font-display text-xl font-bold text-white tracking-tight">
                   Singo Food ERP
                 </h1>
-                <p className="font-mono text-xs text-emerald-400">
-                  singo-dairy-erp.ai.studio
+                <p className="text-xs font-medium text-emerald-400">
+                  Singo Food ERP Login
                 </p>
               </div>
             </div>
@@ -215,7 +215,7 @@ export function FoodErpLoginPage({ onNavigate }: FoodErpLoginPageProps) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors whitespace-nowrap"
               >
-                <span>Open Hosted Singo Dairy ERP</span>
+                <span>Singo Food ERP Login</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
@@ -248,15 +248,22 @@ export function FoodErpLoginPage({ onNavigate }: FoodErpLoginPageProps) {
                 Sign in to Singo Food ERP
               </h2>
               <p className="text-sm text-slate-500">
-                Enter your plant operator credentials or launch the hosted Singo Dairy ERP application.
+                Enter your plant operator credentials or open Singo Food ERP Login directly.
               </p>
             </div>
 
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
               <span className="font-semibold text-slate-800">Portal Status:</span> Live herd,
-              cold-chain, and plant ERP authentication runs on{' '}
-              <span className="font-mono text-slate-800">singo-dairy-erp.ai.studio</span>. Launch
-              the hosted ERP link below for live operations, or preview module access here.
+              cold-chain, and plant ERP authentication runs through{' '}
+              <a
+                href={DAIRY_ERP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
+              >
+                Singo Food ERP Login
+              </a>
+              . Launch the hosted portal link below for live operations, or preview module access here.
             </div>
 
             {errorMsg && (
@@ -393,7 +400,7 @@ export function FoodErpLoginPage({ onNavigate }: FoodErpLoginPageProps) {
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-medium text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors"
                 >
-                  <span>Launch singo-dairy-erp.ai.studio</span>
+                  <span>Singo Food ERP Login</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
                 </a>
               </div>

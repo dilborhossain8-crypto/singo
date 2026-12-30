@@ -6,7 +6,6 @@ import { SingoLogo } from './SingoLogo';
 export type RouteState =
   | { page: 'home'; section?: string }
   | { page: 'subsidiary'; slug: string }
-  | { page: 'investors' }
   | { page: 'webmail' }
   | { page: 'food-erp' }
   | { page: 'admin' };
@@ -19,7 +18,6 @@ interface NavbarProps {
 const NAV_ITEMS: { label: string; target: RouteState }[] = [
   { label: 'Overview', target: { page: 'home', section: 'top' } },
   { label: 'Companies', target: { page: 'home', section: 'companies' } },
-  { label: 'Investors', target: { page: 'investors' } },
   { label: 'Leadership', target: { page: 'home', section: 'leadership' } },
   { label: 'Contact', target: { page: 'home', section: 'contact' } },
 ];
@@ -54,7 +52,6 @@ export function Navbar({ route, onNavigate }: NavbarProps) {
         >
           {NAV_ITEMS.map((item) => {
             const isActive =
-              (item.target.page === 'investors' && route.page === 'investors') ||
               (item.target.page === 'home' &&
                 item.target.section === 'companies' &&
                 route.page === 'subsidiary') ||

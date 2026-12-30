@@ -117,20 +117,14 @@ export function Footer({ onNavigate }: FooterProps) {
                 >
                   Webmail Login
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'food-erp' })}
-                  className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-emerald-800 text-emerald-300 hover:bg-emerald-950 hover:border-emerald-700 transition-colors cursor-pointer whitespace-nowrap"
+                <a
+                  href={CORPORATE_INFO.digital.foodErpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-emerald-800 text-emerald-300 hover:bg-emerald-950 hover:border-emerald-700 transition-colors whitespace-nowrap"
                 >
-                  Singo Food ERP
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'investors' })}
-                  className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-700 text-slate-200 hover:bg-slate-900 hover:border-slate-600 transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  Investor &amp; ESG
-                </button>
+                  Singo Food ERP Login
+                </a>
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'admin' })}

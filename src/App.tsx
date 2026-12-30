@@ -6,7 +6,6 @@ import { SUBSIDIARIES } from './data/singoData';
 import { AdminInboxPage } from './pages/AdminInboxPage';
 import { FoodErpLoginPage } from './pages/FoodErpLoginPage';
 import { HomePage } from './pages/HomePage';
-import { InvestorRelationsPage } from './pages/InvestorRelationsPage';
 import { SubsidiaryPage } from './pages/SubsidiaryPage';
 import { WebmailPage } from './pages/WebmailPage';
 
@@ -17,9 +16,6 @@ function parseHashRoute(): RouteState {
   }
   if (hash.startsWith('#/singo-food-erp')) {
     return { page: 'food-erp' };
-  }
-  if (hash.startsWith('#/investors')) {
-    return { page: 'investors' };
   }
   if (hash.startsWith('#/admin')) {
     return { page: 'admin' };
@@ -54,12 +50,6 @@ export default function App() {
 
     if (next.page === 'food-erp') {
       window.location.hash = '#/singo-food-erp';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    if (next.page === 'investors') {
-      window.location.hash = '#/investors';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -99,9 +89,6 @@ export default function App() {
           {route.page === 'home' && <HomePage onNavigate={handleNavigate} />}
           {route.page === 'subsidiary' && (
             <SubsidiaryPage slug={route.slug} onNavigate={handleNavigate} />
-          )}
-          {route.page === 'investors' && (
-            <InvestorRelationsPage onNavigate={handleNavigate} />
           )}
           {route.page === 'webmail' && <WebmailPage onNavigate={handleNavigate} />}
           {route.page === 'food-erp' && <FoodErpLoginPage onNavigate={handleNavigate} />}

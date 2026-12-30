@@ -105,6 +105,7 @@ export const CORPORATE_INFO = {
     webmail: 'Zoho Mail (singo.co.in)',
     webmailUrl:
       'https://accounts.zoho.in/signin?servicename=VirtualOffice&portal_id=60021546723&hide_signup=true&hide_title=true&serviceurl=https%3A%2F%2Fmail.zoho.in%2F%3Flogin%3Dtrue%26Requested_Domain%3Dsingo.co.in',
+    foodErpUrl: 'https://singo-dairy-erp-1.ai.studio/',
     email: 'info@singo.co.in',
     phone: '+91 8638279804',
   },
