@@ -259,7 +259,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
 
                   <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3 border-t border-slate-200/70 mt-2">
-                    {sub.slug === 'singo-food' ? (
+                    {sub.slug === 'singo-engineering' ? (
+                      <a
+                        href={CORPORATE_INFO.digital.engineeringErpUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-semibold text-slate-700 hover:text-emerald-800 underline underline-offset-2 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Singo Engineering ERP Login
+                      </a>
+                    ) : sub.slug === 'singo-food' ? (
                       <a
                         href={CORPORATE_INFO.digital.foodErpUrl}
                         target="_blank"

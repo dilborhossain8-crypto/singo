@@ -118,6 +118,14 @@ export function Footer({ onNavigate }: FooterProps) {
                   Webmail Login
                 </a>
                 <a
+                  href={CORPORATE_INFO.digital.engineeringErpUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-3.5 py-2 text-xs font-medium rounded-lg border border-emerald-800 text-emerald-300 hover:bg-emerald-950 hover:border-emerald-700 transition-colors whitespace-nowrap"
+                >
+                  Singo Engineering ERP Login
+                </a>
+                <a
                   href={CORPORATE_INFO.digital.foodErpUrl}
                   target="_blank"
                   rel="noopener noreferrer"

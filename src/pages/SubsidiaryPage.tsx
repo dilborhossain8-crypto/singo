@@ -95,6 +95,17 @@ export function SubsidiaryPage({ slug, onNavigate }: SubsidiaryPageProps) {
                   <span>Inquire with {subsidiary.shortName}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
+                {subsidiary.slug === 'singo-engineering' && (
+                  <a
+                    href={CORPORATE_INFO.digital.engineeringErpUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap"
+                  >
+                    <span>Singo Engineering ERP Login</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                )}
                 {subsidiary.slug === 'singo-food' && (
                   <a
                     href={CORPORATE_INFO.digital.foodErpUrl}
